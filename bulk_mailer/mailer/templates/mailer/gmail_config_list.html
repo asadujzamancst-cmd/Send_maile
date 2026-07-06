@@ -1,0 +1,33 @@
+{% extends 'mailer/base.html' %}
+{% block title %}Gmail Settings — BulkMailer{% endblock %}
+{% block page_title %}Gmail Settings{% endblock %}
+{% block content %}
+<div style="display:flex;justify-content:flex-end;margin-bottom:20px;">
+  <a href="{% url 'gmail_config_create' %}" class="btn btn-primary">+ Add Gmail Account</a>
+</div>
+<div class="card">
+  {% if configs %}
+  <table>
+    <thead><tr><th>Name</th><th>Email</th><th>Status</th><th>Added</th><th></th></tr></thead>
+    <tbody>
+      {% for c in configs %}
+      <tr>
+        <td><strong>{{ c.display_name|default:"—" }}</strong></td>
+        <td>{{ c.email }}</td>
+        <td>{% if c.is_active %}<span class="badge badge-success">Active</span>{% else %}<span class="badge badge-muted">Inactive</span>{% endif %}</td>
+        <td style="color:var(--muted);font-size:13px;">{{ c.created_at|date:"M d, Y" }}</td>
+        <td>
+          <form method="post" action="{% url 'gmail_config_delete' c.pk %}" style="display:inline;" onsubmit="return confirm('Delete this account?');">
+            {% csrf_token %}
+            <button type="submit" class="btn btn-danger btn-sm">Delete</button>
+          </form>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+  <div class="empty"><div class="empty-icon">⚙</div><strong>No Gmail accounts</strong><p>Add a Gmail account to start sending emails.</p></div>
+  {% endif %}
+</div>
+{% endblock %}

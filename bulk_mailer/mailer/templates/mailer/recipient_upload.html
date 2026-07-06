@@ -1,0 +1,38 @@
+{% extends 'mailer/base.html' %}
+{% block title %}Upload Recipients — BulkMailer{% endblock %}
+{% block page_title %}Upload Recipients{% endblock %}
+{% block content %}
+<div style="max-width:560px;">
+  <div class="card" style="margin-bottom:20px;background:rgba(16,185,129,0.06);border-color:rgba(16,185,129,0.2);">
+    <strong style="font-size:14px;">📋 File Format Requirements</strong>
+    <div style="margin-top:12px;font-size:13px;color:var(--muted);line-height:2;">
+      Your CSV or Excel file must have at least an <code style="color:var(--text)">email</code> column.<br>
+      An optional <code style="color:var(--text)">name</code> column enables personalization with <code style="color:var(--text)">{{name}}</code>.<br><br>
+      <strong style="color:var(--text)">Example CSV:</strong>
+      <pre style="background:var(--surface2);padding:10px;border-radius:6px;margin-top:6px;font-size:12px;overflow-x:auto;">name,email
+Alice Smith,alice@example.com
+Bob Jones,bob@example.com</pre>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header"><span class="card-title">Upload File</span></div>
+    <form method="post" enctype="multipart/form-data">
+      {% csrf_token %}
+      <div class="form-group">
+        <label>List Name</label>
+        <input type="text" name="name" placeholder="e.g. June Subscribers" required>
+      </div>
+      <div class="form-group">
+        <label>CSV or Excel File (.csv, .xlsx)</label>
+        <input type="file" name="file" accept=".csv,.xlsx,.xls" required
+          style="padding:8px;cursor:pointer;">
+      </div>
+      <div style="display:flex;gap:12px;margin-top:8px;">
+        <button type="submit" class="btn btn-primary">⬆ Upload & Parse</button>
+        <a href="{% url 'recipient_list' %}" class="btn btn-ghost">Cancel</a>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,50 @@
+{% extends 'mailer/base.html' %}
+{% block title %}Campaigns — BulkMailer{% endblock %}
+{% block page_title %}Campaign History{% endblock %}
+{% block content %}
+<div style="display:flex;justify-content:flex-end;margin-bottom:20px;">
+  <a href="{% url 'compose' %}" class="btn btn-primary">✉ New Campaign</a>
+</div>
+<div class="card">
+  {% if campaigns %}
+  <table>
+    <thead>
+      <tr>
+        <th>Campaign</th>
+        <th>From</th>
+        <th>Status</th>
+        <th>Sent</th>
+        <th>Failed</th>
+        <th>Date</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for c in campaigns %}
+      <tr>
+        <td>
+          <strong>{{ c.name }}</strong>
+          <div style="font-size:12px;color:var(--muted);margin-top:2px;">{{ c.subject|truncatechars:50 }}</div>
+        </td>
+        <td style="font-size:13px;color:var(--muted);">{{ c.gmail_config.email|default:"—" }}</td>
+        <td>
+          {% if c.status == 'done' %}<span class="badge badge-success">✓ Done</span>
+          {% elif c.status == 'sending' %}<span class="badge badge-warning">⟳ Sending</span>
+          {% elif c.status == 'failed' %}<span class="badge badge-danger">✗ Failed</span>
+          {% else %}<span class="badge badge-muted">Draft</span>{% endif %}
+        </td>
+        <td style="color:var(--success);font-family:var(--mono);">{{ c.total_sent }}</td>
+        <td style="color:{% if c.total_failed > 0 %}var(--danger){% else %}var(--muted){% endif %};font-family:var(--mono);">{{ c.total_failed }}</td>
+        <td style="color:var(--muted);font-size:13px;">{{ c.created_at|date:"M d, Y H:i" }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+  <div class="empty">
+    <div class="empty-icon">📊</div>
+    <strong>No campaigns yet</strong>
+    <p>Sent campaigns will appear here with delivery stats.</p>
+  </div>
+  {% endif %}
+</div>
+{% endblock %}

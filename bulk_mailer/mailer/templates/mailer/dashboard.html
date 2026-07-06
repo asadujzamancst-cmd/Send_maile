@@ -1,0 +1,72 @@
+{% extends 'mailer/base.html' %}
+{% block title %}Dashboard — BulkMailer{% endblock %}
+{% block page_title %}Dashboard{% endblock %}
+
+{% block content %}
+<div class="stat-grid">
+  <div class="stat-card blue">
+    <div class="stat-label">Total Campaigns</div>
+    <div class="stat-value">{{ campaigns|length }}</div>
+  </div>
+  <div class="stat-card green">
+    <div class="stat-label">Gmail Accounts</div>
+    <div class="stat-value">{{ gmail_configs|length }}</div>
+  </div>
+  <div class="stat-card purple">
+    <div class="stat-label">Templates</div>
+    <div class="stat-value">{{ templates|length }}</div>
+  </div>
+  <div class="stat-card yellow">
+    <div class="stat-label">Recipient Lists</div>
+    <div class="stat-value">{{ recipient_lists|length }}</div>
+  </div>
+</div>
+
+<div style="display:flex; gap:12px; margin-bottom:28px;">
+  <a href="{% url 'compose' %}" class="btn btn-primary">✉ &nbsp;Compose New Email</a>
+  <a href="{% url 'recipient_upload' %}" class="btn btn-ghost">⬆ &nbsp;Upload Recipients</a>
+  <a href="{% url 'template_create' %}" class="btn btn-ghost">＋ &nbsp;New Template</a>
+</div>
+
+<div class="card">
+  <div class="card-header">
+    <span class="card-title">Recent Campaigns</span>
+    <a href="{% url 'campaign_list' %}" class="btn btn-ghost btn-sm">View all →</a>
+  </div>
+  {% if campaigns %}
+  <table>
+    <thead>
+      <tr>
+        <th>Campaign</th>
+        <th>Status</th>
+        <th>Sent</th>
+        <th>Failed</th>
+        <th>Date</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for c in campaigns %}
+      <tr>
+        <td><strong>{{ c.name }}</strong></td>
+        <td>
+          {% if c.status == 'done' %}<span class="badge badge-success">✓ Done</span>
+          {% elif c.status == 'sending' %}<span class="badge badge-warning">⟳ Sending</span>
+          {% elif c.status == 'failed' %}<span class="badge badge-danger">✗ Failed</span>
+          {% else %}<span class="badge badge-muted">Draft</span>{% endif %}
+        </td>
+        <td style="color:var(--success)">{{ c.total_sent }}</td>
+        <td style="color:{% if c.total_failed > 0 %}var(--danger){% else %}var(--muted){% endif %}">{{ c.total_failed }}</td>
+        <td style="color:var(--muted);font-size:13px;">{{ c.created_at|date:"M d, Y H:i" }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+  <div class="empty">
+    <div class="empty-icon">📭</div>
+    <strong>No campaigns yet</strong>
+    <p>Send your first bulk email to see it here.</p>
+  </div>
+  {% endif %}
+</div>
+{% endblock %}

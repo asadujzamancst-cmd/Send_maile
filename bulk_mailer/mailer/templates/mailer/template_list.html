@@ -1,0 +1,33 @@
+{% extends 'mailer/base.html' %}
+{% block title %}Email Templates — BulkMailer{% endblock %}
+{% block page_title %}Email Templates{% endblock %}
+{% block content %}
+<div style="display:flex;justify-content:flex-end;margin-bottom:20px;">
+  <a href="{% url 'template_create' %}" class="btn btn-primary">+ New Template</a>
+</div>
+<div class="card">
+  {% if templates %}
+  <table>
+    <thead><tr><th>Name</th><th>Subject</th><th>Last Updated</th><th></th></tr></thead>
+    <tbody>
+      {% for t in templates %}
+      <tr>
+        <td><strong>{{ t.name }}</strong></td>
+        <td style="color:var(--muted)">{{ t.subject|truncatechars:60 }}</td>
+        <td style="color:var(--muted);font-size:13px;">{{ t.updated_at|date:"M d, Y" }}</td>
+        <td style="display:flex;gap:8px;">
+          <a href="{% url 'template_edit' t.pk %}" class="btn btn-ghost btn-sm">Edit</a>
+          <form method="post" action="{% url 'template_delete' t.pk %}" style="display:inline;" onsubmit="return confirm('Delete?');">
+            {% csrf_token %}
+            <button type="submit" class="btn btn-danger btn-sm">Delete</button>
+          </form>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+  <div class="empty"><div class="empty-icon">📄</div><strong>No templates yet</strong><p>Create reusable email templates to speed up your campaigns.</p></div>
+  {% endif %}
+</div>
+{% endblock %}

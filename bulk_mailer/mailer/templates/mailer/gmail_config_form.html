@@ -1,0 +1,40 @@
+{% extends 'mailer/base.html' %}
+{% block title %}Add Gmail Account — BulkMailer{% endblock %}
+{% block page_title %}Add Gmail Account{% endblock %}
+{% block content %}
+<div style="max-width:560px;">
+  <div class="card" style="margin-bottom:20px;background:rgba(79,110,247,0.06);border-color:rgba(79,110,247,0.2);">
+    <strong style="font-size:14px;">🔑 How to get a Gmail App Password</strong>
+    <ol style="margin-top:12px;padding-left:18px;font-size:13px;color:var(--muted);line-height:2;">
+      <li>Go to <a href="https://myaccount.google.com/security" target="_blank" style="color:var(--accent)">Google Account → Security</a></li>
+      <li>Enable <strong style="color:var(--text)">2-Step Verification</strong> if not already on</li>
+      <li>Search for <strong style="color:var(--text)">"App passwords"</strong> in the search bar</li>
+      <li>Create a new app password → Copy the 16-character code</li>
+      <li>Paste it below (spaces are okay)</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <div class="card-header"><span class="card-title">Gmail Account Details</span></div>
+    <form method="post">
+      {% csrf_token %}
+      <div class="form-group">
+        <label>Gmail Address</label>
+        <input type="email" name="email" placeholder="you@gmail.com" required>
+      </div>
+      <div class="form-group">
+        <label>App Password</label>
+        <input type="password" name="app_password" placeholder="xxxx xxxx xxxx xxxx" required>
+      </div>
+      <div class="form-group">
+        <label>Display Name (optional)</label>
+        <input type="text" name="display_name" placeholder="e.g. My Company Newsletter">
+      </div>
+      <div style="display:flex;gap:12px;margin-top:8px;">
+        <button type="submit" class="btn btn-primary">Save Account</button>
+        <a href="{% url 'gmail_config_list' %}" class="btn btn-ghost">Cancel</a>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}

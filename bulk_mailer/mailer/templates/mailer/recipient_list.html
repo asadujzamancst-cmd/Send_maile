@@ -1,0 +1,34 @@
+{% extends 'mailer/base.html' %}
+{% block title %}Recipient Lists — BulkMailer{% endblock %}
+{% block page_title %}Recipient Lists{% endblock %}
+{% block content %}
+<div style="display:flex;justify-content:flex-end;margin-bottom:20px;">
+  <a href="{% url 'recipient_upload' %}" class="btn btn-primary">⬆ Upload List</a>
+</div>
+<div class="card">
+  {% if lists %}
+  <table>
+    <thead><tr><th>Name</th><th>File</th><th>Recipients</th><th>Uploaded</th><th></th></tr></thead>
+    <tbody>
+      {% for r in lists %}
+      <tr>
+        <td><strong>{{ r.name }}</strong></td>
+        <td style="color:var(--muted);font-size:13px;">{{ r.file.name|slice:"8:" }}</td>
+        <td><span class="badge badge-info">{{ r.total_count }} contacts</span></td>
+        <td style="color:var(--muted);font-size:13px;">{{ r.uploaded_at|date:"M d, Y" }}</td>
+        <td style="display:flex;gap:8px;">
+          <a href="{% url 'compose' %}" class="btn btn-ghost btn-sm">✉ Use</a>
+          <form method="post" action="{% url 'recipient_list_delete' r.pk %}" style="display:inline;" onsubmit="return confirm('Delete this list?');">
+            {% csrf_token %}
+            <button type="submit" class="btn btn-danger btn-sm">Delete</button>
+          </form>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+  <div class="empty"><div class="empty-icon">👥</div><strong>No recipient lists</strong><p>Upload a CSV or Excel file with your contacts.</p></div>
+  {% endif %}
+</div>
+{% endblock %}
